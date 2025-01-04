@@ -31,9 +31,10 @@ To determine appropriate custom values for your sensor, follow these steps:
 4. due lack of time ask openai temporarly to help! I am trying to make something in the wiki or website that does this analysis for you!
 
 ## Example code 
-* Webtool javascript/html:  https://github.com/martijnvwezel/watermeter-esphome/blob/main/static/data_visualiser.html
-    * save the index and then upload the history.csv
-    * Soon this can also be view live, however didn't have time to link the url 
+* Webtool javascript/html: https://watermeter.muino.nl/data_visualiser.html   NO DATA IS SHARED
+![image](https://github.com/user-attachments/assets/115f5e9e-635f-4bbb-afef-36acfe1fc397)
+
+
 
 ## Dealing with Inconsistencies
 If you encounter sensors that:

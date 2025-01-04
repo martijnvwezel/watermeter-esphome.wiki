@@ -27,12 +27,13 @@ When in debug mode, the speed mode is enabled, and the system provides a JSON ob
 To determine appropriate custom values for your sensor, follow these steps:
 1. Enable debug mode.
 2. Collect a series of JSON outputs in different lighting conditions.  ##todo create more clear step by step approach
-3. Use python or excel skills to visualize the waveform ##todo fix tool so people can analyse by them self
+3. Use the webtool to analyse the data see example code.
 4. due lack of time ask openai temporarly to help! I am trying to make something in the wiki or website that does this analysis for you!
 
 ## Example code 
-* python: ##todo 
-* javascript/html: #todo
+* Webtool javascript/html:  https://github.com/martijnvwezel/watermeter-esphome/blob/main/static/data_visualiser.html
+    * save the index and then upload the history.csv
+    * Soon this can also be view live, however didn't have time to link the url 
 
 ## Dealing with Inconsistencies
 If you encounter sensors that:

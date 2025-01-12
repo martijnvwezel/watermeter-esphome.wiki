@@ -17,9 +17,9 @@ However, be cautious: setting a hardcoded value can cause the calibration to fai
 
 ## Debugging and Analyzing Values
 When in debug mode, the speed mode is enabled, and the system provides a JSON object with important debug values:
-* `aa`: Light measurement when the LED is ON.
-* `bb`: Light measurement when the LED is OFF.
-* `cc`: The difference between the LED ON and OFF measurements (`aa - bb`).
+* `a_ligth`: Light measurement when the LED is ON.
+* `a_dark`: Light measurement when the LED is OFF.
+* `aa`: The difference between the LED ON and OFF measurements (`a_ligth- a_dark`).
 
 
 

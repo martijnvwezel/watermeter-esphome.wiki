@@ -30,7 +30,37 @@ To determine appropriate custom values for your sensor, follow these steps:
 3. Use the webtool to analyse the data see example code.
 4. due lack of time ask openai temporarly to help! I am trying to make something in the wiki or website that does this analysis for you!
 
-## Example code 
+If you don't use influxdb and you don't want to install it just for debugging, then try the follwoing steps
+1. Create a [file notification](https://www.home-assistant.io/integrations/file#notifications) (without a timestamp).
+2. Create an automation that saves the state of the debug_json sensor to that file. Here an example
+
+```
+automation:
+  - alias: muino_debug_json_logger
+    mode: queued
+    trigger:
+      - platform: state
+        entity_id: sensor.debug_json
+        not_to: ['unknown', 'unavailable']
+        variables:
+          the_json: >
+            {{ (trigger.to_state.state|to_json(ensure_ascii=True)).replace("\\", "\"") }}
+    action:
+      - service: notify.send_message
+        data:
+          # entity_id,state,last_changed
+          message: "sensor.debug_json,\
+                    {{ the_json }},\
+                    {{ now().strftime('%Y-%m-%d %H:%M:%S.%f') }}"
+        target:
+          entity_id: notify.muino_debug_json
+```
+Now, the json is recorded in a file and all you have to do is copy that file (or parts of it) to your local computer,
+add the csv header `entity_id,state,last_changed` in the first line,
+and then import it in the webtool.
+
+
+## Muino Calibration Webtool
 * Webtool javascript/html: https://watermeter.muino.nl/data_visualiser.html   NO DATA IS SHARED
 ![image](https://github.com/user-attachments/assets/115f5e9e-635f-4bbb-afef-36acfe1fc397)
 

@@ -1,5 +1,3 @@
-_DRAFT IN PROGRESS_
-
 Welcome to the Watermeter-ESPHome wiki! This documentation will guide you through dealing with sensors that are unsupported, deviate from expected readings, or require specific configurations to connect unknown meters to the Muino watermeter.
 
 # Hardcoded Zero Crossing Value
